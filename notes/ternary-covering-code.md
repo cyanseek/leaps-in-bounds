@@ -113,6 +113,31 @@ pairs force a triple to be monochromatic when it needs both
 colours. [Search and checks](https://github.com/cyanseek/ternary-covering-code-6-2/blob/9e72582d0d008381bef25500918ddf0fddbaae0f/docs/SLICE_SEARCH.md)
 (`make replay-slices`, about a minute on one core).
 
+## Changing one prefix symbol in a mixed-radius cover
+
+To test whether a suffix cover extends, assign each prefix symbol a
+set of rows. Changing the chosen symbol to either alternative shrinks
+the balls on its set by one and enlarges those on the alternative
+set by one. Try all splits of the complement that allow both changes.
+The chosen sets must also have the prescribed row sums. For a surviving
+tuple, restore whole columns, testing all combinations of changes.
+
+For 11 rows at length 10 and radius 5, a choice on four columns with
+no triple hit needs at least four double hits. Of 1,871 six-coordinate
+suffixes (including free last words), lowering any subset of the
+smaller radii left 2,662 profiles, none with compatible row sums.
+Deleting one column at a time now forces at least seven doubles on
+five columns without a triple, since each double survives three
+deletions. This step matters: some large balls on five coordinates
+can shrink. At seven doubles the split test left 1,056 tuples, all
+failing restoration. The two restrictions prune a search on partitions
+of the rows. It found no cover. The same approach with a four-column
+prefix excluded 13 rows at length 9 and radius 4.
+
+[Search and controls](https://github.com/cyanseek/leaps-in-bounds/tree/2e87fc5074d17fa6fdc4b62ab27354f3a1fab356/replay/mixed-radius)
+(C++20, `python3 replay.py`, about 11 minutes on one core with GCC 13.3
+and native optimisation). These are finite searches outside Lean.
+
 ## Prefix counts for the five-match football pool
 
 For a putative 26-word cover, let a prefix of length m have count a(x).
