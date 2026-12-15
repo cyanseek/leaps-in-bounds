@@ -55,6 +55,34 @@ The form of the K3(9,2) <= 219 code (Östergård and Hämäläinen's Theorem 13)
 - `TernaryCoveringShellCG.lean`: for every constant of lengths 5 to 14, the sphere-covering bound where it is the best of these, and otherwise a two-round Chvátal–Gomory shell-convolution bound, each checked by `decide`. All fall below the literature records.
 - The records for the other constants come from counting arguments (Habsieger, Haas, the improved sphere-covering bound) that could be formalized, from exhaustive searches (Kéri and Östergård), or from semidefinite programming (Gijswijt and Polak 2025, solved numerically, so a rigorous version would need exact dual solutions). Hashimoto's preprint (`hashimoto-2026-covering-codes`) claims K3(9,2) >= 133, K3(10,4) >= 19 and K3(12,3) >= 283, and exact versions of Gijswijt and Polak's bounds, from exact rational SDP dual certificates (doi:10.5281/zenodo.24867132) that haven't been checked here.
 
+## Empty two-coordinate cells at radius three
+
+For an 11-row search at length 7, pick one symbol in each of two
+columns. If their row sets are disjoint and have total size at most
+7, relabel the cell as 00. Covering that slice requires a cover of
+the five remaining coordinates by at most seven radius-two balls,
+with the other rows contributing radius-one balls.
+
+Enlarge some balls to give exactly seven large slots. Normalise a
+closest pair, allowing distance zero. After each large centre, order
+only coordinates with identical histories. Branch on the 11 ways to
+cover the first remaining hole by a small ball. Even when the slice
+is covered early, unused slots need all possible tails. Restoring the
+two columns allows any subset of the seven slots to stay large.
+The 01, 02, 10 and 20 slices give two independent two-colouring
+tests. Only 30 lifts survived them in this traversal, all failing
+direct coverage.
+
+If there is no such cell, make a graph on partitions of the rows
+into three parts. Join two partitions when every disjoint pair of
+parts has size sum at least 8. Fixing one column of the first shape
+present leaves 2,874 seven-cliques. Each misses at least 198 words.
+
+[Reduction and replay instructions](https://github.com/cyanseek/ternary-covering-code-7-3/blob/0786d9b35a1a9e6f6f5f53480ad2c765ddcb1f20/docs/EMPTY_CELL_SEARCH.md)
+and [C++20 search](https://github.com/cyanseek/ternary-covering-code-7-3/blob/0786d9b35a1a9e6f6f5f53480ad2c765ddcb1f20/src/empty_cell_search.cpp).
+The search took about half a minute on one core. These counts come
+from a computational search outside the Lean checker.
+
 ## Prefix counts for the five-match football pool
 
 For a putative 26-word cover, let a prefix of length m have count a(x).
