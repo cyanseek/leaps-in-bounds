@@ -83,6 +83,36 @@ and [C++20 search](https://github.com/cyanseek/ternary-covering-code-7-3/blob/07
 The search took about half a minute on one core. These counts come
 from a computational search outside the Lean checker.
 
+The same reduction can minimise uncovered words. With a budget
+of six, project on a small empty cell if its size sum is at most
+six or it contains at most three misses. Otherwise every small
+empty cell needs four of the six misses. Any two must intersect,
+so the symbols they specify on a shared column must agree. This
+prunes the partition search.
+
+On lifting, each suffix gives a three-by-three square of prefixes.
+A row at suffix distance two covers a cross, one at distance three
+a singleton. Optimising the remaining prefixes separately on each
+square bounds the total loss from below. Only 112 lifts survived,
+all missing six words and falling into four isometry classes.
+[Search and checks](https://github.com/cyanseek/ternary-covering-code-7-3/blob/02061517c85eed747f9071a21f85aeeb031790ed/docs/GLOBAL_PLATEAU.md)
+(`make replay-global-plateau`, a few minutes on one core).
+
+## Erasing one coordinate at radius two
+
+For 16 rows of length six, erase a coordinate containing a least
+frequent symbol, say 0. Its class A has size 2 to 5 by volume and
+averaging. On the 0 slice the suffixes of A give radius-two balls
+and those of the remaining rows B give radius-one balls. Keep B
+as a multiset. Each target suffix with no centre within distance
+one needs two members of B at distance two, ultimately with
+different first symbols. Checking the count before assigning any
+symbols leaves 196 mixed classes up to suffix isometry. In 195
+there is a triangle of forced inequalities. In the other, three
+pairs force a triple to be monochromatic when it needs both
+colours. [Search and checks](https://github.com/cyanseek/ternary-covering-code-6-2/blob/9e72582d0d008381bef25500918ddf0fddbaae0f/docs/SLICE_SEARCH.md)
+(`make replay-slices`, about a minute on one core).
+
 ## Prefix counts for the five-match football pool
 
 For a putative 26-word cover, let a prefix of length m have count a(x).
