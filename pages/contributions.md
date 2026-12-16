@@ -77,7 +77,7 @@ These {{ found_here.size }} current bounds were first recorded by a certificate 
 
 Each contribution is credited to the GitHub account that submitted it, shown by the name its owner gives, if any, or, for a certificate received by email from someone without one, to them by name. This credits the work of finding, recording and checking the data; the mathematics is credited to the sources cited for each bound, which may be by someone else.
 
-Sources counts the sources a contributor added, and Bounds sourced the bounds from the literature that cite them. Bounds verified counts their certificates for bounds discovered earlier, and New bounds those that were the discovery of a bound, for a constant with some bound in the literature. Both count certificates that have since been improved on or superseded, since each was an improvement when it was submitted.
+New bounds counts a contributor's certificates that were the discovery of a bound, for a constant with some bound in the literature, and Bounds verified their certificates for bounds discovered earlier. Both count certificates that have since been improved on or superseded, since each was an improvement when it was submitted. Bounds sourced counts the bounds from the literature that cite the sources they added, and Sources counts those sources. Each contributor's page lists them all.
 
 {% assign contributors = site.data.contributors %}
 <div class="table-responsive">
@@ -85,20 +85,21 @@ Sources counts the sources a contributor added, and Bounds sourced the bounds fr
   <thead>
     <tr>
       <th>Contributor</th>
-      <th class="text-end">Sources</th>
-      <th class="text-end">Bounds sourced</th>
-      <th class="text-end">Bounds verified</th>
       <th class="text-end">New bounds</th>
+      <th class="text-end">Bounds verified</th>
+      <th class="text-end">Bounds sourced</th>
+      <th class="text-end">Sources</th>
     </tr>
   </thead>
   <tbody>
     {% for contributor in contributors %}
       <tr>
-        <td>{% include contributor_link.html name=contributor.contributor github=contributor.github %}</td>
-        <td class="text-end">{{ contributor.sources }}</td>
-        <td class="text-end">{{ contributor.bounds_sourced }}</td>
-        <td class="text-end">{{ contributor.bounds_verified }}</td>
-        <td class="text-end">{{ contributor.new_bounds }}</td>
+        {% assign page_url = site.baseurl | append: "/contributors/" | append: contributor.slug | append: "/" %}
+        <td><a href="{{ page_url }}">{{ contributor.contributor }}</a></td>
+        <td class="text-end">{% if contributor.new_bounds > 0 %}<a href="{{ page_url }}#new-bounds">{{ contributor.new_bounds }}</a>{% else %}0{% endif %}</td>
+        <td class="text-end">{% if contributor.bounds_verified > 0 %}<a href="{{ page_url }}#bounds-verified">{{ contributor.bounds_verified }}</a>{% else %}0{% endif %}</td>
+        <td class="text-end">{% if contributor.bounds_sourced > 0 %}<a href="{{ page_url }}#bounds-sourced">{{ contributor.bounds_sourced }}</a>{% else %}0{% endif %}</td>
+        <td class="text-end">{% if contributor.sources > 0 %}<a href="{{ page_url }}#sources">{{ contributor.sources }}</a>{% else %}0{% endif %}</td>
       </tr>
     {% endfor %}
   </tbody>

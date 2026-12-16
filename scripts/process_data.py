@@ -795,6 +795,11 @@ def list_contributors(
     it was an improvement when it was submitted. New bounds for constants
     with no bound in the literature (see in_literature) aren't counted.
     Families are credited too but not counted here. Most new bounds first.
+
+    Each also has a slug, for the URL of its page, and the items counted, for
+    that page: certificate IDs, source IDs and indices into `updates`, with
+    the families added and the new bounds for constants with no bound in the
+    literature, which aren't counted.
     """
     contributors: dict[str, dict[str, Any]] = {}
 
@@ -804,8 +809,10 @@ def list_contributors(
         GitHub account. A contributor with a username is shown by the name a
         certificate of theirs gives, if any, and otherwise by the username."""
         entry = contributors.setdefault(github or name, {
-            "contributor": name, "github": github,
+            "contributor": name, "github": github, "slug": contributor_slug(name, github),
             "sources": 0, "bounds_sourced": 0, "bounds_verified": 0, "new_bounds": 0,
+            "items": {"new_bounds": [], "unstudied": [], "bounds_verified": [],
+                      "bounds_sourced": [], "sources": [], "families": []},
         })
         if name != github:
             entry["contributor"] = name
@@ -821,21 +828,42 @@ def list_contributors(
     for source_id, source in sources.items():
         if source.get("added_by") is not None:
             check("Source", source_id, source["added_by"])
-            credit(source["added_by"], source["added_by"])["sources"] += 1
-    for update in updates:
+            entry = credit(source["added_by"], source["added_by"])
+            entry["sources"] += 1
+            entry["items"]["sources"].append(source_id)
+    for index, update in enumerate(updates):
         source = sources.get(update["source"]) if update["source"] else None
         if source is not None and source.get("added_by") is not None:
-            credit(source["added_by"], source["added_by"])["bounds_sourced"] += 1
+            entry = credit(source["added_by"], source["added_by"])
+            entry["bounds_sourced"] += 1
+            entry["items"]["bounds_sourced"].append(index)
     for cert in certificates:
+        entry = credit(cert["submitted_by"], cert["submitted_by_github"])
         if cert["role"] != "discovery":
-            credit(cert["submitted_by"], cert["submitted_by_github"])["bounds_verified"] += 1
+            entry["bounds_verified"] += 1
+            entry["items"]["bounds_verified"].append(cert["id"])
         elif in_literature(constants[cert["constant"]]):
-            credit(cert["submitted_by"], cert["submitted_by_github"])["new_bounds"] += 1
+            entry["new_bounds"] += 1
+            entry["items"]["new_bounds"].append(cert["id"])
+        else:
+            entry["items"]["unstudied"].append(cert["id"])
+    for family_id, family in families.items():
+        github = family.get("added_by")
+        if github is not None and github in contributors:
+            contributors[github]["items"]["families"].append(family_id)
     return sorted(
         contributors.values(),
         key=lambda c: (-c["new_bounds"], -(c["bounds_sourced"] + c["bounds_verified"]),
                        -c["sources"], c["contributor"].lower()),
     )
+
+
+def contributor_slug(name: str, github: str | None) -> str:
+    """The slug in the URL of a contributor's page: their GitHub username, or
+    for one without, the name they're credited by, as Jekyll's slugify filter
+    gives it (which _includes/contributor_link.html uses): lowercase, with
+    each run of characters other than letters and digits a hyphen."""
+    return re.sub(r"[\W_]+", "-", github or name).strip("-").lower()
 
 
 def write_constants(constants: dict[str, dict[str, Any]], filename: str) -> None:
@@ -919,8 +947,12 @@ def main() -> None:
     with open("_data/discoveries.yml", "w") as file:
         yaml.dump(list_discoveries(constants), file, sort_keys=False, Dumper=yaml.CDumper)
 
+    contributors = list_contributors(constants, families, sources, updates, certificate_rows)
+    # The items go to the contributors' pages, made by generate_pages.py
+    with open("_data/contributor_items.yml", "w") as file:
+        yaml.dump({c["slug"]: c.pop("items") for c in contributors}, file, sort_keys=False, Dumper=yaml.CDumper)
     with open("_data/contributors.yml", "w") as file:
-        yaml.dump(list_contributors(constants, families, sources, updates, certificate_rows), file, sort_keys=False, Dumper=yaml.CDumper)
+        yaml.dump(contributors, file, sort_keys=False, Dumper=yaml.CDumper)
 
     # Save combined updates for download
     for update in updates:

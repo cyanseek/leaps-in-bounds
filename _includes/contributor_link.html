@@ -1,6 +1,7 @@
 {%- comment -%}
-A contributor's name (include.name), linked to their GitHub profile when they
-have a username (include.github). Certificates received another way, such as
-by email, credit a name and affiliation with no link.
+A contributor's name (include.name), linked to their page, made by
+scripts/generate_pages.py, whose slug is their GitHub username (include.github)
+or, for a certificate received another way, such as by email, with no
+username, their name, slugified.
 {%- endcomment -%}
-{%- if include.github -%}<a href="https://github.com/{{ include.github }}">{{ include.name }}</a>{%- else -%}{{ include.name }}{%- endif -%}
+<a href="{{ site.baseurl }}/contributors/{{ include.github | default: include.name | slugify }}/">{{ include.name }}</a>
