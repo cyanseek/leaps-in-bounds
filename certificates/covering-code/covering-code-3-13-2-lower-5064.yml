@@ -1,0 +1,17 @@
+constant: covering-code-3-13-2
+bound: lower
+value: 5064
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.TernaryCoveringThirteenPairs
+  theorem: LeapsInBounds.Proofs.TernaryCoveringThirteenPairs.lower_13_2
+submitted_by: cyanseek
+date: 2026-12-31
+notes: >-
+  Found and formalized with OpenAI Codex. We refine the argument for
+  5063 by linking the two residues modulo four at a doubly covered
+  word with zero mark. This gives a signed charge on edges between
+  the thirteen pairs of neighbours of an isolated centre. Four
+  choices of vertex weights give a charge of at least 288 per centre.
+  Reversing the incidence counts bounds the total by 105 times the
+  neighbour slack, excluding a covering of size 5063.

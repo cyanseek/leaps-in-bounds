@@ -1,0 +1,16 @@
+constant: covering-code-3-12-2
+bound: lower
+value: 1926
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.TernaryCoveringTwelvePairs
+  theorem: LeapsInBounds.Proofs.TernaryCoveringTwelvePairs.lower_12_2
+submitted_by: cyanseek
+date: 2026-12-31
+notes: >-
+  Found and formalized with OpenAI Codex. We refine the argument for
+  1924 by counting ordered pairs of centres separately at distances
+  one and two. A second class of deep points contributes to the
+  transfers on ternary lines. Summing cancels the transfers and gives
+  8 E <= 5 S for total covering excess E and neighbour slack S.
+  Thus a covering of size M satisfies 28158 M >= 102 times 3^12.
