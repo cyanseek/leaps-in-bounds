@@ -1,0 +1,18 @@
+constant: covering-code-3-14-1
+bound: lower
+value: 166633
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.TernaryCoveringParityExcess14
+  theorem: LeapsInBounds.Proofs.TernaryCoveringParityExcess14.lower_14_1
+submitted_by: cyanseek
+date: 2026-12-31
+notes: >-
+  Found and formalized with OpenAI Codex. We refine the neighbouring
+  excess argument for 166611 by applying parity in the second shell.
+  At a critical word we reflect the three other positive neighbours
+  of its distinguished neighbour. At least two images have excess
+  zero. If they use the same ordinary line, a count in the coordinate
+  plane permits a larger transfer. For all n >= 14 congruent to two
+  modulo three, (4n^2 - 9) times the code size is at least
+  (2n - 1) times 3^n.

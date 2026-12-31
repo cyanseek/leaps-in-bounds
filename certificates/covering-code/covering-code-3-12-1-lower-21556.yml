@@ -1,0 +1,17 @@
+constant: covering-code-3-12-1
+bound: lower
+value: 21556
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.TernaryCoveringLineCredit12
+  theorem: LeapsInBounds.Proofs.TernaryCoveringLineCredit12.lower_12_1
+submitted_by: cyanseek
+date: 2026-12-31
+notes: >-
+  Found and formalized with OpenAI Codex. We refine the neighbouring
+  excess argument for 21554. At a word of excess one with no excess
+  among its neighbours, we use the third point on each ternary line
+  to redistribute the surplus in the first shell sums. A second-shell
+  word contributes at most twice. For every multiple of three n >= 12
+  this gives (4n^3 - 5n + 2) times the code size at least
+  (2n^2 - n + 2) times 3^n.
