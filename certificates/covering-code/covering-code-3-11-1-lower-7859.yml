@@ -1,0 +1,16 @@
+constant: covering-code-3-11-1
+bound: lower
+value: 7859
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.TernaryCoveringFourFace11
+  theorem: LeapsInBounds.Proofs.TernaryCoveringFourFace11.lower_11_1
+submitted_by: cyanseek
+date: 2026-12-31
+notes: >-
+  Found and formalized with OpenAI Codex. Weight holes in three-dimensional
+  slices of a four-face according to the distances to up to two codewords,
+  counting each distinct projected hit only once. Combine this with a
+  parallel-triple inequality on the section sizes. Bounds on projections
+  settle all large profiles. For the remaining sections of up to seven
+  words, Lean checks the local inequality after symmetry reduction.
