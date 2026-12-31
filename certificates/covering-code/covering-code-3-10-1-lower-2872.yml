@@ -1,0 +1,18 @@
+constant: covering-code-3-10-1
+bound: lower
+value: 2872
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.TernaryCoveringFourFace10
+  theorem: LeapsInBounds.Proofs.TernaryCoveringFourFace10.lower_10_1
+submitted_by: cyanseek
+date: 2026-12-31
+notes: >-
+  Found and formalized with OpenAI Codex. Optimizing hole weights
+  on empty, singleton and antipodal doubleton slices led to a
+  four-face inequality with a correction for parallel triples.
+  A diagonal receives at most seven useful hits from a coordinate
+  plane, allowing a higher price against dense partners. Sorting
+  columns for small faces and bounding projections by retained
+  boxes for larger ones gives 35884 times the code size at least
+  729 times 141321. Lean checks the integer tables in the kernel.
