@@ -1,0 +1,16 @@
+constant: covering-code-3-11-1
+bound: lower
+value: 7861
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.TernaryCoveringRefined11
+  theorem: LeapsInBounds.Proofs.TernaryCoveringRefined11.lower_11_1
+submitted_by: cyanseek
+date: 2026-12-31
+notes: >-
+  Found and formalized with OpenAI Codex. Refine the four-face discharging
+  argument by clamping empty-slice projection counts to the interval [3,6]
+  in part of the score. For triples spanning a binary box, charge the seven
+  holes around the corner formed by the three missing symbols. Bounding
+  projections by removing rare symbols on one axis at a time leaves only
+  sections of at most six words for the symmetry-reduced kernel check.

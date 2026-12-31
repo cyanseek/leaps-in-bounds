@@ -1,0 +1,16 @@
+constant: covering-code-3-9-1
+bound: lower
+value: 1085
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.TernaryCoveringRefined9
+  theorem: LeapsInBounds.Proofs.TernaryCoveringRefined9.lower_9_1
+submitted_by: cyanseek
+date: 2026-12-31
+notes: >-
+  Found and formalized with OpenAI Codex. Add a correction to four-face
+  discharging for planes with a single word. Count distance-three centres
+  in the seven extensions of the plane, truncating at two. Score pairs of
+  these counts so their sum is nonpositive. Splitting two-word slice costs
+  between endpoints bounds difficult profiles without listing the full
+  sections. The remaining checks use symmetry reduction and bit masks.
