@@ -1,0 +1,17 @@
+constant: covering-code-3-9-1
+bound: lower
+value: 1083
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.TernaryCoveringFourFace9
+  theorem: LeapsInBounds.Proofs.TernaryCoveringFourFace9.lower_9_1
+submitted_by: cyanseek
+date: 2026-12-31
+notes: >-
+  Found and formalized with OpenAI Codex. Assign seven weights to holes
+  in three-dimensional slices of a four-face according to the distances
+  to at most two internal words. Count distinct projected hits in each
+  direction. Bounding projection sizes settles all sections of size at
+  least eight. For the remaining profiles, Lean checks the four-face
+  inequality by kernel reduction after removing symmetries. Summing gives
+  9696 times the code size at least 243 times 43200.
